@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InAmigos Foundation – Internship Testimonial</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;600&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold:    #E8A020;
+    --amber:   #C46B00;
+    --cream:   #FDF6EC;
+    --deep:    #1A1209;
+    --warm:    #3D2B0F;
+    --soft:    #F5E6CC;
+    --white:   #FFFFFF;
+  }
+
+  body {
+    background: #111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* ── VIDEO FRAME ── */
+  #stage {
+    position: relative;
+    width: 854px;
+    height: 480px;
+    background: var(--deep);
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 32px 80px rgba(0,0,0,.8);
+  }
+
+  /* ── AMBIENT BACKGROUND ── */
+  .bg-gradient {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 30%, #3D1F00 0%, #1A1209 60%, #0D0906 100%);
+  }
+  .bg-particles {
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle 2px at 20% 30%, rgba(232,160,32,.35) 0%, transparent 100%),
+      radial-gradient(circle 1px at 75% 20%, rgba(232,160,32,.25) 0%, transparent 100%),
+      radial-gradient(circle 1.5px at 60% 70%, rgba(232,160,32,.2) 0%, transparent 100%),
+      radial-gradient(circle 1px at 35% 80%, rgba(232,160,32,.15) 0%, transparent 100%),
+      radial-gradient(circle 2px at 85% 55%, rgba(232,160,32,.3) 0%, transparent 100%);
+  }
+
+  /* ── GOLDEN LINE ACCENT ── */
+  .line-top {
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent 0%, var(--gold) 40%, var(--amber) 60%, transparent 100%);
+  }
+  .line-bottom {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent 0%, var(--gold) 40%, var(--amber) 60%, transparent 100%);
+  }
+
+  /* ── SCENE SYSTEM ── */
+  .scene {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 48px 64px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .6s ease;
+  }
+  .scene.active { opacity: 1; pointer-events: auto; }
+
+  /* ── SHARED SCENE ELEMENTS ── */
+  .badge {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(232,160,32,.4);
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity .5s .2s, transform .5s .2s;
+  }
+  .scene.active .badge { opacity: 1; transform: translateY(0); }
+
+  .headline {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 900;
+    color: var(--white);
+    text-align: center;
+    line-height: 1.15;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity .6s .35s, transform .6s .35s;
+  }
+  .scene.active .headline { opacity: 1; transform: translateY(0); }
+
+  .headline span { color: var(--gold); }
+
+  .sub {
+    font-size: 14px;
+    font-weight: 300;
+    color: rgba(255,255,255,.6);
+    text-align: center;
+    line-height: 1.7;
+    max-width: 560px;
+    margin-top: 16px;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity .6s .5s, transform .6s .5s;
+  }
+  .scene.active .sub { opacity: 1; transform: translateY(0); }
+
+  /* ── SCENE 0 – INTRO ── */
+  #s0 .logo-ring {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 24px;
+    opacity: 0;
+    transform: scale(.7);
+    transition: opacity .5s .1s, transform .5s .1s;
+    box-shadow: 0 0 30px rgba(232,160,32,.25);
+  }
+  #s0.active .logo-ring { opacity: 1; transform: scale(1); }
+  #s0 .logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 900;
+    color: var(--gold); letter-spacing: 1px;
+  }
+
+  /* ── SCENE 1 – MISSION ── */
+  #s1 .mission-grid {
+    display: flex; gap: 20px; margin-top: 28px;
+    opacity: 0; transform: translateY(16px);
+    transition: opacity .6s .6s, transform .6s .6s;
+  }
+  #s1.active .mission-grid { opacity: 1; transform: translateY(0); }
+  .mission-card {
+    background: rgba(232,160,32,.08);
+    border: 1px solid rgba(232,160,32,.2);
+    border-radius: 10px;
+    padding: 16px 20px;
+    text-align: center;
+    min-width: 140px;
+  }
+  .mission-card .icon { font-size: 24px; margin-bottom: 6px; }
+  .mission-card .label {
+    font-size: 11px; font-weight: 600; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--gold);
+  }
+
+  /* ── SCENE 2 – SKILLS ── */
+  #s2 .skills-list {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px;
+    justify-content: center;
+    opacity: 0; transform: translateY(16px);
+    transition: opacity .6s .55s, transform .6s .55s;
+  }
+  #s2.active .skills-list { opacity: 1; transform: translateY(0); }
+  .skill-pill {
+    background: rgba(232,160,32,.1);
+    border: 1px solid rgba(232,160,32,.3);
+    color: var(--cream);
+    font-size: 12px; font-weight: 600;
+    letter-spacing: .5px;
+    padding: 7px 16px; border-radius: 20px;
+  }
+  .skill-pill.highlight {
+    background: var(--gold);
+    color: var(--deep);
+    border-color: var(--gold);
+  }
+
+  /* ── SCENE 3 – GRATITUDE ── */
+  #s3 .quote-mark {
+    font-family: 'Playfair Display', serif;
+    font-size: 80px; line-height: .8;
+    color: var(--gold); opacity: .3;
+    align-self: flex-start;
+    margin-bottom: -10px;
+    margin-left: -8px;
+  }
+  #s3 .quote-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 700;
+    color: var(--white); text-align: center;
+    line-height: 1.5;
+    max-width: 580px;
+    font-style: italic;
+    opacity: 0; transform: translateY(16px);
+    transition: opacity .6s .4s, transform .6s .4s;
+  }
+  #s3.active .quote-text { opacity: 1; transform: translateY(0); }
+  #s3 .quote-mark {
+    opacity: 0; transform: translateY(8px);
+    transition: opacity .5s .2s, transform .5s .2s;
+  }
+  #s3.active .quote-mark { opacity: .3; transform: translateY(0); }
+
+  /* ── SCENE 4 – INVITE / CTA ── */
+  #s4 .cta-box {
+    margin-top: 28px;
+    background: linear-gradient(135deg, rgba(232,160,32,.15) 0%, rgba(196,107,0,.1) 100%);
+    border: 1px solid rgba(232,160,32,.35);
+    border-radius: 14px;
+    padding: 22px 40px;
+    text-align: center;
+    opacity: 0; transform: translateY(16px);
+    transition: opacity .6s .55s, transform .6s .55s;
+  }
+  #s4.active .cta-box { opacity: 1; transform: translateY(0); }
+  .cta-box .cta-main {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px; font-weight: 900;
+    color: var(--gold); margin-bottom: 6px;
+  }
+  .cta-box .cta-sub {
+    font-size: 13px; font-weight: 300;
+    color: rgba(255,255,255,.55); letter-spacing: .5px;
+  }
+  .cta-box .cta-url {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 12px; font-weight: 600;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--gold);
+    border-bottom: 1px solid rgba(232,160,32,.4);
+    padding-bottom: 2px;
+  }
+
+  /* ── PROGRESS BAR ── */
+  #progress-bar {
+    position: absolute; bottom: 3px; left: 0;
+    height: 3px;
+    background: var(--gold);
+    width: 0%;
+    transition: width linear;
+    z-index: 10;
+  }
+
+  /* ── CONTROLS ── */
+  #controls {
+    position: absolute; bottom: 14px; right: 16px;
+    display: flex; gap: 8px; z-index: 20;
+  }
+  .ctrl-btn {
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.15);
+    color: rgba(255,255,255,.7);
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 1px; text-transform: uppercase;
+    padding: 5px 12px; border-radius: 4px;
+    cursor: pointer; transition: background .2s, color .2s;
+  }
+  .ctrl-btn:hover { background: rgba(232,160,32,.2); color: var(--gold); }
+
+  /* ── SCENE COUNTER ── */
+  #scene-dots {
+    position: absolute; bottom: 18px; left: 50%;
+    transform: translateX(-50%);
+    display: flex; gap: 6px; z-index: 20;
+  }
+  .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: rgba(255,255,255,.2);
+    transition: background .3s, transform .3s;
+  }
+  .dot.active { background: var(--gold); transform: scale(1.3); }
+
+  /* ── DURATION LABEL ── */
+  #timer-label {
+    position: absolute; top: 14px; right: 16px;
+    font-size: 11px; font-weight: 600;
+    color: rgba(255,255,255,.35);
+    letter-spacing: 1px; z-index: 20;
+  }
+</style>
+</head>
+<body>
+
+<div id="stage">
+  <div class="bg-gradient"></div>
+  <div class="bg-particles"></div>
+  <div class="line-top"></div>
+  <div class="line-bottom"></div>
+
+  <!-- SCENE 0: Brand splash -->
+  <div class="scene active" id="s0">
+    <div class="logo-ring"><span class="logo-text">IA</span></div>
+    <div class="badge">Internship Experience</div>
+    <div class="headline"><span>InAmigos</span> Foundation</div>
+    <div class="sub">Where passion meets purpose — empowering the next generation of changemakers.</div>
+  </div>
+
+  <!-- SCENE 1: Mission -->
+  <div class="scene" id="s1">
+    <div class="badge">Who We Are</div>
+    <div class="headline">Building a <span>Better</span> Tomorrow</div>
+    <div class="sub">InAmigos Foundation is a non-profit dedicated to youth empowerment, skill development, and community impact — giving driven individuals a platform to grow and lead.</div>
+    <div class="mission-grid">
+      <div class="mission-card"><div class="icon">🌱</div><div class="label">Grow</div></div>
+      <div class="mission-card"><div class="icon">🤝</div><div class="label">Connect</div></div>
+      <div class="mission-card"><div class="icon">🚀</div><div class="label">Lead</div></div>
+      <div class="mission-card"><div class="icon">💡</div><div class="label">Innovate</div></div>
+    </div>
+  </div>
+
+  <!-- SCENE 2: Skills -->
+  <div class="scene" id="s2">
+    <div class="badge">What I Gained</div>
+    <div class="headline">Skills That <span>Last a Lifetime</span></div>
+    <div class="sub">My internship at InAmigos was more than experience — it was a transformation.</div>
+    <div class="skills-list">
+      <span class="skill-pill highlight">Leadership</span>
+      <span class="skill-pill">Project Management</span>
+      <span class="skill-pill highlight">Communication</span>
+      <span class="skill-pill">Community Outreach</span>
+      <span class="skill-pill">Team Collaboration</span>
+      <span class="skill-pill highlight">Problem Solving</span>
+      <span class="skill-pill">Public Speaking</span>
+      <span class="skill-pill">Social Impact</span>
+    </div>
+  </div>
+
+  <!-- SCENE 3: Gratitude -->
+  <div class="scene" id="s3">
+    <div class="badge">My Gratitude</div>
+    <div class="quote-mark">"</div>
+    <div class="quote-text">InAmigos didn't just give me an internship — they gave me a family, a purpose, and the confidence to make a real difference in the world.</div>
+    <div class="sub" style="margin-top:20px;">Thank you to every mentor, teammate, and leader who believed in me. This journey has changed my life.</div>
+  </div>
+
+  <!-- SCENE 4: CTA -->
+  <div class="scene" id="s4">
+    <div class="badge">Your Turn</div>
+    <div class="headline">Join the <span>Movement</span></div>
+    <div class="sub">Are you passionate about creating change? InAmigos Foundation is waiting for YOU.</div>
+    <div class="cta-box">
+      <div class="cta-main">Apply for an Internship Today</div>
+      <div class="cta-sub">Gain skills · Build connections · Create impact</div>
+      <div class="cta-url">inamigosfoundation.org</div>
+    </div>
+  </div>
+
+  <!-- UI chrome -->
+  <div id="progress-bar"></div>
+  <div id="scene-dots">
+    <div class="dot active"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+  </div>
+  <div id="controls">
+    <button class="ctrl-btn" id="btn-restart">↺ Restart</button>
+    <button class="ctrl-btn" id="btn-pause">⏸ Pause</button>
+    <button class="ctrl-btn" id="btn-voice">🔊 Voice</button>
+  </div>
+  <div id="timer-label">0:00 / 0:30</div>
+</div>
+
+<script>
+  const SCENES = ['s0','s1','s2','s3','s4'];
+  // Scene durations in ms (total = 30 000)
+  const DURATIONS = [5000, 6500, 7000, 6000, 5500];
+  const TOTAL = DURATIONS.reduce((a,b)=>a+b,0); // 30 000
+
+  let currentScene = 0;
+  let elapsed = 0;
+  let paused = false;
+  let rafId = null;
+  let lastTs = null;
+
+  const bar    = document.getElementById('progress-bar');
+  const dots   = document.querySelectorAll('.dot');
+  const timer  = document.getElementById('timer-label');
+  const btnPause   = document.getElementById('btn-pause');
+  const btnRestart = document.getElementById('btn-restart');
+
+  function showScene(idx) {
+    SCENES.forEach((id, i) => {
+      document.getElementById(id).classList.toggle('active', i === idx);
+      dots[i].classList.toggle('active', i === idx);
+    });
+  }
+
+  function formatTime(ms) {
+    const s = Math.floor(ms / 1000);
+    return `0:${String(s).padStart(2,'0')}`;
+  }
+
+  function tick(ts) {
+    if (!lastTs) lastTs = ts;
+    if (!paused) {
+      const delta = ts - lastTs;
+      elapsed = Math.min(elapsed + delta, TOTAL);
+
+      // progress bar
+      bar.style.width = (elapsed / TOTAL * 100) + '%';
+
+      // timer
+      timer.textContent = `${formatTime(elapsed)} / 0:30`;
+
+      // scene logic
+      let acc = 0;
+      for (let i = 0; i < DURATIONS.length; i++) {
+        acc += DURATIONS[i];
+        if (elapsed < acc) {
+          if (currentScene !== i) { currentScene = i; showScene(i); }
+          break;
+        }
+      }
+    }
+    lastTs = ts;
+    if (elapsed < TOTAL) {
+      rafId = requestAnimationFrame(tick);
+    } else {
+      timer.textContent = '0:30 / 0:30';
+      bar.style.width = '100%';
+    }
+  }
+
+  function start() {
+    lastTs = null;
+    rafId = requestAnimationFrame(tick);
+  }
+
+  btnPause.addEventListener('click', () => {
+    paused = !paused;
+    btnPause.textContent = paused ? '▶ Play' : '⏸ Pause';
+    if (!paused) { lastTs = null; }
+  });
+
+  btnRestart.addEventListener('click', () => {
+    cancelAnimationFrame(rafId);
+    elapsed = 0; currentScene = 0; paused = false;
+    lastTs = null;
+    bar.style.width = '0%';
+    btnPause.textContent = '⏸ Pause';
+    showScene(0);
+    start();
+  });
+
+  // ── VOICE NARRATION ──
+  const NARRATIONS = [
+    // Scene 0 – Intro (5 s)
+    "Welcome to the InAmigos Foundation — where passion meets purpose, and the next generation of changemakers is born.",
+    // Scene 1 – Mission (6.5 s)
+    "InAmigos Foundation is a non-profit dedicated to youth empowerment, skill development, and community impact — giving driven individuals a platform to grow, connect, lead, and innovate.",
+    // Scene 2 – Skills (7 s)
+    "My internship at InAmigos was more than experience — it was a transformation. I gained leadership, communication, and problem-solving skills that will last a lifetime, alongside project management, public speaking, and real social impact.",
+    // Scene 3 – Gratitude (6 s)
+    "InAmigos didn't just give me an internship — they gave me a family, a purpose, and the confidence to make a real difference in the world. Thank you to every mentor, teammate, and leader who believed in me.",
+    // Scene 4 – CTA (5.5 s)
+    "Now it's your turn. Are you passionate about creating change? Apply for an internship at InAmigos Foundation today. Visit inamigosfoundation.org and join the movement."
+  ];
+
+  let voiceReady = false;
+  let spokenScene = -1;
+  let voiceMuted = false;
+
+  const btnVoice = document.getElementById('btn-voice');
+  btnVoice.addEventListener('click', () => {
+    voiceMuted = !voiceMuted;
+    btnVoice.textContent = voiceMuted ? '🔇 Voice' : '🔊 Voice';
+    if (voiceMuted) {
+      speechSynthesis.cancel();
+    } else {
+      spokenScene = -1;
+      speakScene(currentScene);
+    }
+  });
+
+  function getVoice() {
+    const voices = speechSynthesis.getVoices();
+    // Prefer a natural-sounding English voice
+    return voices.find(v => /en[-_](US|GB|AU)/i.test(v.lang) && /google|natural|samantha|karen|daniel/i.test(v.name))
+      || voices.find(v => /en/i.test(v.lang))
+      || voices[0];
+  }
+
+  function speakScene(idx) {
+    if (!('speechSynthesis' in window)) return;
+    if (voiceMuted) return;
+    if (spokenScene === idx) return;
+    spokenScene = idx;
+    speechSynthesis.cancel();
+    const utt = new SpeechSynthesisUtterance(NARRATIONS[idx]);
+    utt.voice = getVoice();
+    utt.rate  = 0.92;
+    utt.pitch = 1.0;
+    utt.volume = 1.0;
+    speechSynthesis.speak(utt);
+  }
+
+  // Load voices (Chrome loads them async)
+  if (speechSynthesis.onvoiceschanged !== undefined) {
+    speechSynthesis.onvoiceschanged = () => { voiceReady = true; };
+  } else {
+    voiceReady = true;
+  }
+
+  // Patch showScene to also trigger voice
+  const _showScene = showScene;
+  showScene = function(idx) {
+    _showScene(idx);
+    if (!paused) speakScene(idx);
+  };
+
+  // Patch pause button to also pause/resume speech
+  btnPause.addEventListener('click', () => {
+    if (paused) {
+      // resuming — re-speak current scene
+      spokenScene = -1;
+      speakScene(currentScene);
+    } else {
+      speechSynthesis.cancel();
+    }
+  }, true); // capture phase so it fires before the existing listener flips `paused`
+
+  // Patch restart to reset voice
+  btnRestart.addEventListener('click', () => {
+    speechSynthesis.cancel();
+    spokenScene = -1;
+  }, true);
+
+  // Kick off
+  showScene(0);
+  speakScene(0);
+  start();
+</script>
+</body>
+</html>
